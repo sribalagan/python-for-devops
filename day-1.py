@@ -18,17 +18,46 @@
 #print(type(last_error))
 #print(type(replicas))
 
-pod_name = "payment-api"
-restart_count = 4
-print(f"Restart count is: {restart_count}")
-memory_usage = 61.8
-is_running = True
-restart_count = restart_count + 1
-is_running = False
-last_error = "OOMKilled"
+# pod_name = "payment-api"
+# restart_count = 4
+# print(f"Restart count is: {restart_count}")
+# memory_usage = 61.8
+# is_running = True
+# restart_count = restart_count + 1
+# is_running = False
+# last_error = "OOMKilled"
 
-print(f"Pod name is: {pod_name}")
-print(f"Restart count is: {restart_count}")
-print(f"Memory usage is: {memory_usage}")
-print(f"Is pod running? {is_running}")
-print(f"Last error: {last_error}")
+# print(f"Pod name is: {pod_name}")
+# print(f"Restart count is: {restart_count}")
+# print(f"Memory usage is: {memory_usage}")
+# print(f"Is pod running? {is_running}")
+# print(f"Last error: {last_error}")
+
+# raw_name = "   Payment-API-7f9c   "
+# is_payment  = raw_name.strip().lower().startswith("payment")
+# pod_id = raw_name.strip().split("-")[-1]
+
+# print(raw_name.strip().lower())
+# print(is_payment)
+# print(pod_id)
+
+
+# log_line = "2026-12-27 ERROR 10.0.0.5 GET /api/pay 500"
+# line_parts = log_line.split(" ")
+# status_code = int(line_parts[-1])
+# is_error = line_parts[-1] == "500"
+# level = line_parts[1]
+# ip_address = line_parts[2]
+
+# print(f"Level: {level}")
+# print(f"IP Address: {ip_address}")
+# print(f"Status: {status_code}")
+# print(f"Is error: {is_error}")
+
+image = "myregistry.azurecr.io/payment-api:v2.4"
+
+tag   = image.split(":")[1]
+value = tag == "v2.4"
+
+print(f"Tag: {tag}")
+print(value)
