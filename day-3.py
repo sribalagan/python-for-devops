@@ -90,23 +90,69 @@
 
 # print("Checked " + str(len(servers)) + " servers")
 
-logs = [
-    "ERROR payment-api timeout",
-    "INFO auth-api started",
-    "ERROR cart-api crashed",
-    "WARNING auth-api slow",
-    "ERROR payment-api timeout",
+# logs = [
+#     "ERROR payment-api timeout",
+#     "INFO auth-api started",
+#     "ERROR cart-api crashed",
+#     "WARNING auth-api slow",
+#     "ERROR payment-api timeout",
+# ]
+
+# def count_errors(log_list):
+#     error_count = {}
+#     for log in log_list:
+#         if log.startswith("ERROR"):
+#             service = log.split()[1]
+#             if service in error_count:
+#                 error_count[service] += 1
+#             else:
+#                 error_count[service] = 1
+#     return error_count
+
+# print(count_errors(logs))
+
+
+
+
+# servers = [
+#     {"name": "web-1", "cpu": 91},
+#     {"name": "web-2", "cpu": 45},
+#     {"name": "db-1"},
+#     {"name": "api-1", "cpu": 85},
+# ]
+
+
+# def get_busy_servers(server_list, limit=80):
+#     busy = []
+#     for server in server_list:
+#         cpu_usage = server.get("cpu", 0)
+#         if cpu_usage > limit:
+#             busy.append(server["name"])
+#     return sorted(busy)
+
+# print(get_busy_servers(servers))
+
+
+
+
+access_logs = [
+    "10.0.0.5 GET /api/pay 500",
+    "10.0.0.7 GET /api/auth 200",
+    "10.0.0.5 POST /api/pay 503",
+    "bad line",
+    "10.0.0.9 GET /api/cart 404",
+    "10.0.0.7 GET /api/pay 502",
 ]
 
-def count_errors(log_list):
-    error_count = {}
+def failing_ips(log_list):
+    failed = set()
     for log in log_list:
-        if log.startswith("ERROR"):
-            service = log.split()[1]
-            if service in error_count:
-                error_count[service] += 1
-            else:
-                error_count[service] = 1
-    return error_count
+        parts = log.split()
+        if len(parts) == 4:
+            ip = parts[0]
+            status_code = parts[-1]
+            if status_code.startswith("5"):
+                failed.add(ip)
+    return sorted(failed)
 
-print(count_errors(logs))
+print(failing_ips(access_logs))
