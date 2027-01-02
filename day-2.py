@@ -38,10 +38,57 @@
 # print(f"Needs alert? {needs_alert}")
 
 
-pod_name = "web-7f9c"
+# pod_name = "web-7f9c"
 
-print(pod_name[0])
-print(pod_name[0:3])
-print(pod_name.split("-")[1])
-print(pod_name.upper())
-print(pod_name)
+# print(pod_name[0])
+# print(pod_name[0:3])
+# print(pod_name.split("-")[1])
+# print(pod_name.upper())
+# print(pod_name)
+
+
+# pod_status = "Running"
+
+# if pod_status == "Running":
+#     print("Pod is healthy")
+# elif pod_status == "Pending":
+#     print("Pod is waiting")
+# else:
+#     print("check the pod")
+
+
+# pods = ["Running", "Failed", "Running", "Pending"]
+# problem_count = 0
+
+# for number, status in enumerate(pods, start=1):
+#     if status == "Running":
+#         continue
+#     problem_count += 1
+#     print(f"Pod {number}: {status}")
+
+# print(f"Problem pods: {problem_count}")
+
+
+
+# queue = ["auth-api", "payment-api", "search-api"]
+# queue.remove("search-api")
+# queue.sort()
+# print(queue)
+# print(f"Total: {len(queue)}")
+
+
+# pods = ["web-1", "api-1", "db-1"]
+# statuses = ["Failed", "Running", "Failed"]
+# failed_pods = []
+
+# for pod, status in zip(pods, statuses):
+#     if status == "Failed":
+#         failed_pods.append(pod)
+
+# print(f"Failed pods: {failed_pods}")
+
+
+pods = ["web-1", "api-1", "web-2", "db-1"]
+
+web_pods = [pod for pod in pods if pod.startswith("web")]
+print(f"Web pods: {web_pods}")

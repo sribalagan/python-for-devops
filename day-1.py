@@ -54,10 +54,26 @@
 # print(f"Status: {status_code}")
 # print(f"Is error: {is_error}")
 
-image = "myregistry.azurecr.io/payment-api:v2.4"
+# image = "myregistry.azurecr.io/payment-api:v2.4"
 
-tag   = image.split(":")[1]
-value = tag == "v2.4"
+# tag   = image.split(":")[1]
+# value = tag == "v2.4"
 
-print(f"Tag: {tag}")
-print(value)
+# print(f"Tag: {tag}")
+# print(value)
+
+# pod_statuses = ["Running", "Failed", "Pending", "Failed", "Running"]
+# problem_count = 0
+# for status in pod_statuses:
+#     if status == "Running":
+#         continue
+#     problem_count += 1
+# print(f"Total failed pods: {problem_count}")
+
+
+# server_cpus = [45, 92, 67, 88, 30,99]
+# critical_servers = 0
+# for cpu in server_cpus:
+#     if cpu > 80:
+#         critical_servers += 1
+# print(f"Number of critical servers: {critical_servers}")
